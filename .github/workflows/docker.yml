@@ -9,7 +9,16 @@ env:
   IMAGE_NAME: ${{ secrets.IMAGE_REGISTRY_USERNAME }}/${{ github.event.repository.name }}
 
 jobs:
+  verify-tag:
+    name: Verify tag is on the default branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: kazhuravlev/verify-tag-on-branch@v1
+
   build-and-push:
+    needs: verify-tag
     runs-on: ubuntu-latest
     permissions:
       contents: read
